@@ -1,0 +1,8 @@
+{
+  "scope": "Smile 二进制 JSON 令牌流解码器，校验 \":)\\n\" (0x3A 0x29 0x0A) 魔数与版本号、Tiny ASCII 字符串 (0x40..0x5F) 及起止对象标记。",
+  "domain": "覆盖魔数合法性、版本高 4 位、Tiny ASCII/布尔/空值令牌与截断字符串共 32 组样本。",
+  "mutant": [
+    "if pos + slen > buf.len {",
+    "if pos + slen > buf.len + 8 {"
+  ]
+}
