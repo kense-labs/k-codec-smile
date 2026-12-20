@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `32ae7b340df285a353e4d750316efbbfa27b0789`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `e3735770ef2440fd64f2318b855695e551fac889`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Smile 二进制 JSON 令牌流解码器，校验 ":)\n" (0x3A 0x29 0x0A) 魔数与版本号、Tiny ASCII 字符串 (0x40..0x5F) 及起止对象标记。
 - [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 7 个，为假的有 25 个。
 - 输入边界为覆盖魔数合法性、版本高 4 位、Tiny ASCII/布尔/空值令牌与截断字符串共 32 组样本。
-- 契约文件 SHA-256 为 `8134c4490feb699bb85ff49b19828d3c697f4542c63bd66788c52e063ac16da2`。
+- 契约文件 SHA-256 为 `7d8ef389a906d666458a98dbae764b1e6de6d9867dcbb4dcb04cb9334ecf293c`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if !core::check_smile_hdr(buf) {` 改为 `if !core::check_smile_hdr(buf) && false {` 后，第 0 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if !codec_smile_core::check_smile_hdr(buf) {` 改为 `if !codec_smile_core::check_smile_hdr(buf) && false {` 后，第 0 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

@@ -1,6 +1,6 @@
 # k-codec-smile
 
-K0279 · 二进制令牌流 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0279 · 二进制令牌流 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Smile 二进制 JSON 令牌流解码器，校验 ":)\n" (0x3A 0x29 0x0A) 魔数与版本号、Tiny ASCII 字符串 (0x40..0x5F) 及起止对象标记。
 
@@ -11,7 +11,7 @@ Smile 二进制 JSON 令牌流解码器，校验 ":)\n" (0x3A 0x29 0x0A) 魔数�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import codec_smile;`：
 
 ```sh
-k add kense-labs/k-codec-smile --version "^0.1.0"
+k add kense-labs/k-codec-smile --version "^0.1.1"
 k lock
 k audit
 ```
