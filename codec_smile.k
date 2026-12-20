@@ -1,7 +1,7 @@
 namespace codec_smile;
 
 import std;
-import .internal.core;
+import .internal.codec_smile_core;
 
 // token_kind: 1=NULL 2=FALSE 3=TRUE 4=TINY_ASCII 5=START_OBJ 6=END_OBJ
 struct SmileToken {
@@ -19,7 +19,7 @@ fn smile_diagnostic(rc: i64) -> const u8[:] {
 
 fn read_token(buf: const u8[:], out: SmileToken&) -> i64 {
     out = SmileToken { .. };
-    if !core::check_smile_hdr(buf) {
+    if !codec_smile_core::check_smile_hdr(buf) {
         return 1;
     }
     if buf.len < 5 {

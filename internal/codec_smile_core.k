@@ -1,4 +1,4 @@
-namespace core;
+namespace codec_smile_core;
 
 import std;
 
