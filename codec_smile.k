@@ -10,14 +10,14 @@ struct SmileToken {
     consumed: i64      = 0,
 }
 
-fn smile_diagnostic(rc: i64) -> const u8[:] {
+inline fn smile_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_smile_header"; }
     if rc == 2 { return "truncated_token"; }
     return "unsupported_token";
 }
 
-fn read_token(buf: const u8[:], out: SmileToken&) -> i64 {
+inline fn read_token(buf: const u8[:], out: SmileToken&) -> i64 {
     out = SmileToken { .. };
     if !codec_smile_core::check_smile_hdr(buf) {
         return 1;
