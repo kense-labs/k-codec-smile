@@ -37,4 +37,17 @@ fn main() {
             }
         }
     }
+    var stream: u8[>..] = [];
+    let w0 = codec_smile::write_smile_header(0, stream);
+    let w1 = codec_smile::write_scalar_token(5, stream);
+    let w2 = codec_smile::write_tiny_ascii("ok", stream);
+    let w3 = codec_smile::write_scalar_token(6, stream);
+    var t1 = codec_smile::SmileToken { .. };
+    var t2 = codec_smile::SmileToken { .. };
+    var t3 = codec_smile::SmileToken { .. };
+    var next_off: i64 = 0;
+    let r1 = codec_smile::read_token_at(stream[..], 4, t1, next_off);
+    let r2 = codec_smile::read_token_at(stream[..], next_off, t2, next_off);
+    let r3 = codec_smile::read_token_at(stream[..], next_off, t3, next_off);
+    law(idx, true, w0 && w1 && w2 && w3 && r1 == 0 && r2 == 0 && r3 == 0 && codec_smile::has_smile_header(stream[..]), t1.kind == 5 && t2.text[..] == "ok" && t3.kind == 6 && next_off == 9);
 }

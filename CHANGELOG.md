@@ -2,6 +2,11 @@
 
 All notable changes to `k-codec-smile` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `has_smile_header`, `read_token_at`, `write_smile_header`, `write_scalar_token`, and `write_tiny_ascii`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

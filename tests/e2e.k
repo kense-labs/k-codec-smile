@@ -5,6 +5,7 @@ fn main() {
     var tok = codec_smile::SmileToken { .. };
     // Header + Tiny ASCII len 3 (0x42) "abc"
     let good: u8[8] = [0x3a, 0x29, 0x0a, 0x00, 0x42, 97, 98, 99];
+    assert(codec_smile::has_smile_header(good));
     assert(codec_smile::read_token(good, tok) == 0 && tok.kind == 4 && tok.text[..] == "abc" && tok.consumed == 8);
 
     // Truncated Tiny ASCII rejected
@@ -32,5 +33,16 @@ fn main() {
     let t_unk: u8[5] = [0x3a, 0x29, 0x0a, 0x00, 0x99];
     assert(codec_smile::read_token(t_unk, tok) == 3);
     assert(codec_smile::smile_diagnostic(3) == "unsupported_token");
+
+    // New APIs: write_smile_header, write_scalar_token, write_tiny_ascii, read_token_at
+    var stream: u8[>..] = [];
+    assert(codec_smile::write_smile_header(0, stream));
+    assert(codec_smile::write_scalar_token(5, stream));
+    assert(codec_smile::write_tiny_ascii("ok", stream));
+    assert(codec_smile::write_scalar_token(6, stream));
+    var next_off: i64 = 0;
+    assert(codec_smile::read_token_at(stream[..], 4, tok, next_off) == 0 && tok.kind == 5 && next_off == 5);
+    assert(codec_smile::read_token_at(stream[..], next_off, tok, next_off) == 0 && tok.kind == 4 && tok.text[..] == "ok" && next_off == 8);
+    assert(codec_smile::read_token_at(stream[..], next_off, tok, next_off) == 0 && tok.kind == 6 && next_off == 9);
     print("E2E OK");
 }

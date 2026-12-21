@@ -3,8 +3,13 @@
 建议导入名为 `codec_smile`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-read_token(input, options) -> Result
-smile_diagnostic(error) -> Diagnostic
+read_token(buf: const u8[:], out: SmileToken&) -> i64
+read_token_at(buf: const u8[:], offset: i64, out: SmileToken&, next_off: i64&) -> i64
+has_smile_header(buf: const u8[:]) -> bool
+write_smile_header(flags: u8, out: u8[>..]&) -> bool
+write_scalar_token(kind: i64, out: u8[>..]&) -> bool
+write_tiny_ascii(s: const u8[:], out: u8[>..]&) -> bool
+smile_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |
