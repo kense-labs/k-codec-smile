@@ -4,5 +4,12 @@
   "mutant": [
     "if !codec_smile_core::check_smile_hdr(buf) {",
     "if !codec_smile_core::check_smile_hdr(buf) && false {"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 33,
+    "prefix": 32,
+    "previousFull": 32,
+    "previousSource": "71ea85846419f49d048403d9ccf79147100368ad",
+    "preservedRowsSha256": "b3a67573a5c5d6d27d70c005366de10d15d4e50cbfb2200e0b48e55ee5d96a8c"
+  }
 }
